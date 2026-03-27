@@ -8,13 +8,12 @@ class PexelsClient
         }
     end
 
-    def search_photos(query, per_page = 10)
-        self.class.get("/search",
-            headers: @headers,
-            query: {
-                query: query,
-                per_page: per_page
-            }
-        )
-        end
+    def search_photos(collection_id)
+        response = self.class.get("/collections/#{collection_id}",
+        headers: @headers)
+
+        return [] unless response.success?
+
+        response.parsed_response["media"] || []
     end
+end
